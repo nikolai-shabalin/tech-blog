@@ -1,0 +1,161 @@
+---
+import carinaNebula from '../images/carina-nebula.jpg';
+import carinaNebulaAvif from '../images/carina-nebula.avif';
+import carinaNebulaWebp from '../images/carina-nebula.webp';
+import cosmicCliffs from '../images/cosmic-cliffs.jpg';
+import cosmicCliffsAvif from '../images/cosmic-cliffs.avif';
+import cosmicCliffsWebp from '../images/cosmic-cliffs.webp';
+---
+
+<figure class="rhythm-fixed">
+  <figcaption class="rhythm-fixed__caption">
+    Те же правила сетки, но высота каждого снимка округляется вниз через
+    <code>round(down, attr(height px), 1lh)</code>. Разные исходные высоты всё равно встают в ритм.
+  </figcaption>
+
+  <div class="rhythm-fixed__canvas">
+    <p>
+      Текст снова начинается на линии сетки. Дальше идут два снимка разной высоты: 185px и 217px.
+    </p>
+
+    <picture class="rhythm-fixed__picture">
+      <source srcset={cosmicCliffsAvif.src} type="image/avif">
+      <source srcset={cosmicCliffsWebp.src} type="image/webp">
+      <img
+        class="rhythm-fixed__image"
+        src={cosmicCliffs.src}
+        width={cosmicCliffs.width}
+        height={cosmicCliffs.height}
+        alt="Космические скалы в туманности Киля. Снимок NASA/ESA/CSA/STScI, общественное достояние"
+      >
+    </picture>
+
+    <p>
+      После первого снимка абзац остаётся на сетке: высота округлилась с 185px до 168px.
+    </p>
+
+    <picture class="rhythm-fixed__picture">
+      <source srcset={carinaNebulaAvif.src} type="image/avif">
+      <source srcset={carinaNebulaWebp.src} type="image/webp">
+      <img
+        class="rhythm-fixed__image"
+        src={carinaNebula.src}
+        width={carinaNebula.width}
+        height={carinaNebula.height}
+        alt="Туманность Киля. Снимок NASA/ESA/Hubble, общественное достояние"
+      >
+    </picture>
+
+    <p>
+      Второй снимок тоже встроился в ритм: 217px округлились вниз до 196px, и следующие строки совпали с линиями.
+    </p>
+  </div>
+</figure>
+
+<style>
+  .rhythm-fixed {
+    margin: 32px 0;
+  }
+
+  .rhythm-fixed__caption,
+  .rhythm-fixed__legend {
+    margin: 0;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .rhythm-fixed__caption {
+    margin-bottom: 12px;
+  }
+
+  .rhythm-fixed__caption code {
+    font-size: 0.85em;
+  }
+
+  .rhythm-fixed__legend {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 12px;
+  }
+
+  .rhythm-fixed__swatch {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    margin-top: 2px;
+    border: 1px solid rgb(0 188 212 / 0.45);
+    background-color: #fff;
+    background-image: repeating-linear-gradient(
+      rgb(0 188 212 / 0.5) 0,
+      rgb(0 188 212 / 0.5) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  }
+
+  .rhythm-fixed__canvas {
+    overflow-x: auto;
+    padding: 28px 12px;
+    border: 1px solid #dbe4ff;
+    border-radius: 18px;
+    background-color: #fff;
+    background-image: repeating-linear-gradient(
+      rgb(0 188 212 / 0.5) 0,
+      rgb(0 188 212 / 0.5) 1px,
+      transparent 1px,
+      transparent 1lh
+    );
+    box-shadow: 0 20px 50px rgb(15 23 42 / 0.08);
+    color: #1f2937;
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .rhythm-fixed__canvas p {
+    margin: 0 0 28px;
+    color: inherit;
+    font-size: 16px;
+    line-height: 28px;
+    text-wrap: pretty;
+  }
+
+  .rhythm-fixed__canvas p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rhythm-fixed__picture {
+    display: block;
+    margin: 0 0 28px;
+  }
+
+  .rhythm-fixed .rhythm-fixed__image {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: round(down, attr(height px), 1lh);
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .rhythm-fixed__caption,
+    .rhythm-fixed__legend {
+      color: #d4d4d8;
+    }
+
+    .rhythm-fixed__swatch {
+      background-color: #09090b;
+    }
+
+    .rhythm-fixed__canvas {
+      border-color: #334155;
+      background-color: #09090b;
+      box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+      color: #e5e7eb;
+    }
+  }
+</style>

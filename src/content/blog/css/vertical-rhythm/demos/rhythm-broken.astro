@@ -1,0 +1,137 @@
+---
+import marsSurface from '../images/mars-surface.jpg';
+import marsSurfaceAvif from '../images/mars-surface.avif';
+import marsSurfaceWebp from '../images/mars-surface.webp';
+---
+
+<figure class="rhythm-broken">
+  <figcaption class="rhythm-broken__caption">
+    Пользователь загрузил снимок высотой 240px. Шаг сетки — 28px, поэтому картинка не кратна строке и сбивает ритм следующего абзаца.
+  </figcaption>
+
+  <div class="rhythm-broken__canvas">
+    <p>
+      Вертикальный ритм держится, пока блоки кратны высоте строки. Текст спокойно ложится на линии сетки.
+    </p>
+
+    <picture class="rhythm-broken__picture">
+      <source srcset={marsSurfaceAvif.src} type="image/avif">
+      <source srcset={marsSurfaceWebp.src} type="image/webp">
+      <img
+        class="rhythm-broken__image"
+        src={marsSurface.src}
+        width={marsSurface.width}
+        height={marsSurface.height}
+        alt="Поверхность Марса и марсоход Perseverance. Снимок NASA/JPL-Caltech, общественное достояние"
+      >
+    </picture>
+
+    <p>
+      После изображения строки уже не совпадают с линиями сетки: нижний край снимка остановился между ними.
+    </p>
+  </div>
+</figure>
+
+<style>
+  .rhythm-broken {
+    margin: 32px 0;
+  }
+
+  .rhythm-broken__caption,
+  .rhythm-broken__legend {
+    margin: 0;
+    color: #4b5563;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  .rhythm-broken__caption {
+    margin-bottom: 12px;
+  }
+
+  .rhythm-broken__legend {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-top: 12px;
+  }
+
+  .rhythm-broken__swatch {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+    margin-top: 2px;
+    border: 1px solid rgb(0 188 212 / 0.45);
+    background-color: #fff;
+    background-image: repeating-linear-gradient(
+      rgb(0 188 212 / 0.5) 0,
+      rgb(0 188 212 / 0.5) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+  }
+
+  .rhythm-broken__canvas {
+    overflow-x: auto;
+    padding: 28px 12px;
+    border: 1px solid #dbe4ff;
+    border-radius: 18px;
+    background-color: #fff;
+    background-image: repeating-linear-gradient(
+      rgb(0 188 212 / 0.5) 0,
+      rgb(0 188 212 / 0.5) 1px,
+      transparent 1px,
+      transparent 1lh
+    );
+    box-shadow: 0 20px 50px rgb(15 23 42 / 0.08);
+    color: #1f2937;
+    font-size: 16px;
+    line-height: 28px;
+  }
+
+  .rhythm-broken__canvas p {
+    margin: 0 0 28px;
+    color: inherit;
+    font-size: 16px;
+    line-height: 28px;
+    text-wrap: pretty;
+  }
+
+  .rhythm-broken__canvas p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rhythm-broken__picture {
+    display: block;
+    margin: 0 0 28px;
+  }
+
+  .rhythm-broken .rhythm-broken__image {
+    display: block;
+    width: 320px;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .rhythm-broken__caption,
+    .rhythm-broken__legend {
+      color: #d4d4d8;
+    }
+
+    .rhythm-broken__swatch {
+      background-color: #09090b;
+    }
+
+    .rhythm-broken__canvas {
+      border-color: #334155;
+      background-color: #09090b;
+      box-shadow: 0 20px 50px rgb(0 0 0 / 0.35);
+      color: #e5e7eb;
+    }
+  }
+</style>
